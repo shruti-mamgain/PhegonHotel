@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-parent</artifactId>
+		<version>3.3.0</version>
+		<relativePath/> <!-- lookup parent from repository -->
+	</parent>
+	<groupId>com.phegondev</groupId>
+	<artifactId>PhegonHotel</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<name>PhegonHotel</name>
+	<description>Demo project for Spring Boot</description>
+	<properties>
+		<java.version>21</java.version>
+	</properties>
+	<dependencies>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-data-jpa</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-security</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-validation</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-web</artifactId>
+		</dependency>
+
+		<dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <version>42.7.2</version> <scope>runtime</scope>
+        </dependency>
+		<dependency>
+			<groupId>org.projectlombok</groupId>
+			<artifactId>lombok</artifactId>
+			<optional>true</optional>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.security</groupId>
+			<artifactId>spring-security-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<!-- https://mvnrepository.com/artifact/io.jsonwebtoken/jjwt-jackson -->
+		<dependency>
+			<groupId>io.jsonwebtoken</groupId>
+			<artifactId>jjwt-jackson</artifactId>
+			<version>0.12.5</version>
+			<scope>runtime</scope>
+		</dependency>
+		<!-- https://mvnrepository.com/artifact/io.jsonwebtoken/jjwt-impl -->
+		<dependency>
+			<groupId>io.jsonwebtoken</groupId>
+			<artifactId>jjwt-impl</artifactId>
+			<version>0.12.5</version>
+			<scope>runtime</scope>
+		</dependency>
+		<!-- https://mvnrepository.com/artifact/io.jsonwebtoken/jjwt-api -->
+		<dependency>
+			<groupId>io.jsonwebtoken</groupId>
+			<artifactId>jjwt-api</artifactId>
+			<version>0.12.5</version>
+		</dependency>
+		<!-- https://mvnrepository.com/artifact/com.amazonaws/aws-java-sdk-s3 -->
+		<dependency>
+			<groupId>com.amazonaws</groupId>
+			<artifactId>aws-java-sdk-s3</artifactId>
+			<version>1.12.728</version>
+		</dependency>
+		<!-- https://mvnrepository.com/artifact/io.github.cdimascio/dotenv-java -->
+		<dependency>
+			<groupId>io.github.cdimascio</groupId>
+			<artifactId>dotenv-java</artifactId>
+			<version>3.0.0</version>
+		</dependency>
+	</dependencies>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+				<configuration>
+					<excludes>
+						<exclude>
+							<groupId>org.projectlombok</groupId>
+							<artifactId>lombok</artifactId>
+						</exclude>
+					</excludes>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
+
+</project>
+
+<!--
+
+@ JJWT (Java JWT) library
+@@ jjwt-api (The Interface)
+# This is the public face of the library. It contains all the interfaces, classes, and exceptions you actually import and use in your Java code
+# When is it used? Compile Time.
+@@ jjwt-impl (The Engine)
+# This contains the internal logic that makes the API actually work. It implements the interfaces defined in jjwt-api. It handles the complex math for cryptographic signing, token parsing, and validation.
+# When is it used? Runtime only.
+@@ jjwt-jackson (The Translator)
+# JWTs are fundamentally just JSON data encoded in Base64(java objects). This library acts as a bridge (adapter) between JJWT and the Jackson JSON library.
+# When is it used? Runtime only.
+
+@S3 maven dependency
+# this dependency is used exclusively by the Spring Boot backend to act as the secure bridge to Amazon S3.
+# The Workflow: React → Spring Boot → S3
+# Without this library, your Java code cannot "speak" to AWS.
+# Alice uploads a file named holiday.jpg from her computer to your website.
+# When Alice selects the file, React might create a temporary local URL just to show her a preview before uploading.
+# URL: blob:http://localhost:3000/a1b2-c3d4-e5f6 (This only exists in Alice's browser memory.)
+# React sends the file data to your Spring Boot backend.
+# Target URL: POST http://localhost:8080/api/v1/users/upload-photo
+# Spring Boot receives the file. To prevent overwriting other files named "holiday.jpg", it usually renames the file using a unique ID (UUID) and places it in a folder structure.
+Original Name: holiday.jpg
+S3 Key (The File Path): users/alice_01/169877400-holiday.jpg
+#This is the public URL that AWS S3 creates. This is the internet address where the image now lives permanently.
+The Structure: https://[bucket-name].s3.[region].amazonaws.com/[file-path-key]
+# The Actual URL:
+https://my-cool-app-images.s3.us-east-1.amazonaws.com/users/alice_01/169877400-holiday.jpg
+# Spring Boot takes that long URL from Step 4 and saves it into your User table.
+ID           Username              Profile_Image_Url
+101          Alice                 https://my-cool-app-images.s3.us-east-1.amazonaws.com/users/alice_01/169877400-holiday.jpg
+
+# Here the picture uploaded by alice is stored in S3 bucket and the URL is saved in the User table, which is created inside postgreSQL
+File: AWS S3
+Address of File: PostgreSQL
+
+-->
