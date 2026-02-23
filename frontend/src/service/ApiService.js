@@ -31,7 +31,7 @@ export default class ApiService {
 
     /*  This is  to get the user profile */
     static async getAllUsers() {
-        const response = await axios.get(`${this.BASE_URL}/users/all`, {
+        const response = await axios.get(`${this.BASE_URL}/users/all`, { //axios.get(url): Popular HTTP client library for making API requests
             headers: this.getHeader()
         })
         return response.data
@@ -177,7 +177,7 @@ export default class ApiService {
 
     static isAuthenticated() {
         const token = localStorage.getItem('token')
-        return !!token
+        return !!token //This uses the double NOT operator (!!) to convert any value to a boolean.
     }
 
     static isAdmin() {

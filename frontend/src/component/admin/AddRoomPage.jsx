@@ -11,29 +11,29 @@ const AddRoomPage = () => {
         roomPrice: '',
         roomDescription: '',
     });
-    const [file, setFile] = useState(null);
-    const [preview, setPreview] = useState(null);
+    const [file, setFile] = useState(null);  //State variable holding the actual File object when user uploads an image
+    const [preview, setPreview] = useState(null); //State variable holding a temporary URL to display the uploaded image
     const [error, setError] = useState('');
     const [success, setSuccess] = useState('');
-    const [roomTypes, setRoomTypes] = useState([]);
-    const [newRoomType, setNewRoomType] = useState(false);
+    const [roomTypes, setRoomTypes] = useState([]); //Array holding existing room type options from the database
+    const [newRoomType, setNewRoomType] = useState(false); //Boolean to toggle visibility of the "Other" room type input field
 
 
     useEffect(() => {
         const fetchRoomTypes = async () => {
             try {
-                const types = await ApiService.getRoomTypes();
+                const types = await ApiService.getRoomTypes(); //["Single", "Double", "Suite", "Presidential"]
                 setRoomTypes(types);
             } catch (error) {
                 console.error('Error fetching room types:', error.message);
             }
         };
         fetchRoomTypes();
-    }, []);
+    }, []); //We only need to fetch room types once on page load
 
 
 
-    const handleChange = (e) => {
+    const handleChange = (e) => { // intiliising a new room values 
         const { name, value } = e.target;
         setRoomDetails(prevState => ({
             ...prevState,
@@ -42,19 +42,19 @@ const AddRoomPage = () => {
     };
 
 
-    const handleRoomTypeChange = (e) => {
+    const handleRoomTypeChange = (e) => { // if the user selects "Other" from the dropdown, set the newRoomType state to true, which will display an additional input field for the user to enter a new room type
         if (e.target.value === 'new') {
             setNewRoomType(true);
-            setRoomDetails(prevState => ({ ...prevState, roomType: '' }));
+            setRoomDetails(prevState => ({ ...prevState, roomType: '' })); //User will type their own custom type, so clear any previously selected type
         } else {
             setNewRoomType(false);
-            setRoomDetails(prevState => ({ ...prevState, roomType: e.target.value }));
+            setRoomDetails(prevState => ({ ...prevState, roomType: e.target.value })); //User selects an existing type, so update the roomType state with the selected value
         }
     };
 
 
     const handleFileChange = (e) => {
-        const selectedFile = e.target.files[0];
+        const selectedFile = e.target.files[0];  //File object contains: name, size, type, lastModified, etc. Example: File { name: "room.jpg", size: 204800, type: "image/jpeg" }
         if (selectedFile) {
             setFile(selectedFile);
             setPreview(URL.createObjectURL(selectedFile));
@@ -72,7 +72,7 @@ const AddRoomPage = () => {
             return;
         }
 
-        if (!window.confirm('Do you want to add this room?')) {
+        if (!window.confirm('Do you want to add this room?')) { //Shows browser's native confirmation dialog
             return
         }
 

@@ -19,7 +19,7 @@ import java.nio.charset.StandardCharsets; // REQUIRED IMPORT
 @Service
 public class AwsS3Service {
 
-    @Value("${aws.s3.bucket.name}")
+    @Value("${aws.s3.bucket.name}") // application.properties
     private String bucketName;
 
     @Value("${aws.s3.access.key}")

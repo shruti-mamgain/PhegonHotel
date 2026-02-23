@@ -26,7 +26,7 @@ const ManageBookingsPage = () => {
         fetchBookings();
     }, []);
 
-    useEffect(() => {
+    useEffect(() => { //Automatically filter bookings whenever the search term or bookings list changes.
         filterBookings(searchTerm);
     }, [searchTerm, bookings]);
 

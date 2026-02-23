@@ -10,7 +10,7 @@ const HomePage = () => {
     const [roomSearchResults, setRoomSearchResults] = useState([]);
 
     // Function to handle search results
-    const handleSearchResult = (results) => {
+    const handleSearchResult = (results) => { //list of available rooms, fetched form RoomSearch component
         setRoomSearchResults(results);
     };
 

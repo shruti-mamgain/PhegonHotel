@@ -2,7 +2,7 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom'; // Import useNavigate
 import ApiService from '../../service/ApiService';
 
-const RoomResult = ({ roomSearchResults }) => {
+const RoomResult = ({ roomSearchResults }) => { //passes the list of available rooms to the RoomResult component
     const navigate = useNavigate(); // Initialize useNavigate hook
     const isAdmin = ApiService.isAdmin();
     return (

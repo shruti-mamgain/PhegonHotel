@@ -25,7 +25,7 @@ const RoomDetailsPage = () => {
     useEffect(() => {
         const fetchData = async () => {
             try {
-                setIsLoading(true); // Set loading state to true
+                setIsLoading(true); // Set loading state to true. fetching data from an API
                 const response = await ApiService.getRoomById(roomId);
                 setRoomDetails(response.room);
                 const userProfile = await ApiService.getUserProfile();

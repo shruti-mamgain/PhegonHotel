@@ -6,12 +6,12 @@ import RoomResult from '../common/RoomResult';
 
 const ManageRoomPage = () => {
     const [rooms, setRooms] = useState([]);
-    const [filteredRooms, setFilteredRooms] = useState([]);
-    const [roomTypes, setRoomTypes] = useState([]);
-    const [selectedRoomType, setSelectedRoomType] = useState('');
-    const [currentPage, setCurrentPage] = useState(1);
-    const [roomsPerPage] = useState(5);
-    const navigate = useNavigate();
+    const [filteredRooms, setFilteredRooms] = useState([]); //State variable holding rooms after filtering
+    const [roomTypes, setRoomTypes] = useState([]); //State variable holding room types
+    const [selectedRoomType, setSelectedRoomType] = useState(''); //State variable holding selected room type
+    const [currentPage, setCurrentPage] = useState(1); //State variable holding current page
+    const [roomsPerPage] = useState(5); //State variable holding number of rooms per page
+    const navigate = useNavigate(); //State variable holding navigation
 
     useEffect(() => {
         const fetchRooms = async () => {
@@ -38,9 +38,9 @@ const ManageRoomPage = () => {
         fetchRoomTypes();
     }, []);
 
-    const handleRoomTypeChange = (e) => {
+    const handleRoomTypeChange = (e) => { // we are providing these inputs
         setSelectedRoomType(e.target.value);
-        filterRooms(e.target.value);
+        filterRooms(e.target.value); //calls filterRooms function with the selected room type
     };
 
     const filterRooms = (type) => {

@@ -39,7 +39,12 @@ public class UserController {
     @GetMapping("/get-logged-in-profile-info")
     public ResponseEntity<Response> getLoggedInUserProfile() {
 
-        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication(); // SecurityContextHolder:
+                                                                                                // Spring Security's
+                                                                                                // global storage for
+                                                                                                // authentication info.
+                                                                                                // used to check JWT
+                                                                                                // token
         String email = authentication.getName();
         Response response = userService.getMyInfo(email);
         return ResponseEntity.status(response.getStatusCode()).body(response);

@@ -3,17 +3,20 @@ import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
 import ApiService from '../../service/ApiService';
 
-const RoomSearch = ({ handleSearchResult }) => {
+const RoomSearch = ({ handleSearchResult }) => { //handleSearchResult is a callback function that'll be used to pass the search results to the parent component
     const [startDate, setStartDate] = useState(null);
     const [endDate, setEndDate] = useState(null);
     const [roomType, setRoomType] = useState('');
-    const [roomTypes, setRoomTypes] = useState([]);
+    const [roomTypes, setRoomTypes] = useState([]); //Stores the list of available room types
     const [error, setError] = useState('');
 
+    /**This useEffect is going to be used to fetch the room types from the database */
+    /**The empty array [] as the second argument ensures that this effect runs only once when the component mounts */
+    //When component first renders, useEffect runs once
     useEffect(() => {
         const fetchRoomTypes = async () => {
             try {
-                const types = await ApiService.getRoomTypes();
+                const types = await ApiService.getRoomTypes(); //fetch available room types from backend
                 setRoomTypes(types);
             } catch (error) {
                 console.error('Error fetching room types:', error.message);
@@ -38,7 +41,7 @@ const RoomSearch = ({ handleSearchResult }) => {
         }
         try {
             // Convert startDate to the desired format
-            const formattedStartDate = startDate ? startDate.toISOString().split('T')[0] : null;
+            const formattedStartDate = startDate ? startDate.toISOString().split('T')[0] : null; //toISOString(): provides both date and time. split('T')[0]: splits the date string at the 'T' character and returns the date part only. eg, "2026-02-16T03:26:55.000Z"
             const formattedEndDate = endDate ? endDate.toISOString().split('T')[0] : null;
             // Call the API to fetch available rooms
             const response = await ApiService.getAvailableRoomsByDateAndType(formattedStartDate, formattedEndDate, roomType);
@@ -49,7 +52,7 @@ const RoomSearch = ({ handleSearchResult }) => {
                     showError('Room not currently available for this date range on the selected rom type.');
                     return
                 }
-                handleSearchResult(response.roomList);
+                handleSearchResult(response.roomList); //the list is sent to the home page
                 setError('');
             }
         } catch (error) {

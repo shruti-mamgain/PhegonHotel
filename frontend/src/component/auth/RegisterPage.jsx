@@ -16,11 +16,11 @@ function RegisterPage() {
     const [successMessage, setSuccessMessage] = useState('');
 
     const handleInputChange = (e) => {
-        const { name, value } = e.target;
-        setFormData({ ...formData, [name]: value });
+        const { name, value } = e.target;  //name = "email" and value = "user@example.com". extract these pairs form input field
+        setFormData({ ...formData, [name]: value }); //Spread operator that copies all existing properties from formData. Updates only the specific field that changed while keeping other fields unchanged
     };
 
-    const validateForm = () => {
+    const validateForm = () => { //Prevent form submission with empty fields
         const { name, email, password, phoneNumber } = formData;
         if (!name || !email || !password || !phoneNumber) {
             return false;
@@ -56,14 +56,14 @@ function RegisterPage() {
             }
         }
         catch (error) {
-            setErrorMessage(error.response?.data?.message || error.message);
+            setErrorMessage(error.response?.data?.message || error.message); //Optional chaining—doesn't throw error if property doesn't exist
             setTimeout(() => setErrorMessage(''), 5000);
         }
     };
 
     return (
         <div className="auth-container">
-            {errorMessage && <p className="error-message">{errorMessage}</p>}
+            {errorMessage && <p className="error-message">{errorMessage}</p>} {/* Conditional rendering: Only shows if error has a value. error &&: If error is truthy (not empty), render the following JSX */}
             {successMessage && <p className="success-message">{successMessage}</p>}
             <h2>Sign Up</h2>
             <form onSubmit={handleSubmit}>

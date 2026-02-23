@@ -28,15 +28,13 @@ const ProfilePage = () => {
         navigate('/home');
     };
 
-    const handleEditProfile = () => {
-        navigate('/edit-profile');
-    };
+    // REMOVED: handleEditProfile function is gone
 
     return (
         <div className="profile-page">
             {user && <h2>Welcome, {user.name}</h2>}
             <div className="profile-actions">
-                <button className="edit-profile-button" onClick={handleEditProfile}>Edit Profile</button>
+                {/* REMOVED: Edit Profile button is gone */}
                 <button className="logout-button" onClick={handleLogout}>Logout</button>
             </div>
             {error && <p className="error-message">{error}</p>}

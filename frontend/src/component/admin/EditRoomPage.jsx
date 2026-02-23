@@ -33,16 +33,16 @@ const EditRoomPage = () => {
         fetchRoomDetails();
     }, [roomId]);
 
-    const handleChange = (e) => {
+    const handleChange = (e) => { //changes made by use are stored here
         const { name, value } = e.target;
         setRoomDetails(prevState => ({
             ...prevState,
-            [name]: value,
+            [name]: value, //Copy all existing properties from the previous state
         }));
     };
 
     const handleFileChange = (e) => {
-        const selectedFile = e.target.files[0];
+        const selectedFile = e.target.files[0]; //File object contains: name, size, type, lastModified, etc. Example: File { name: "room.jpg", size: 204800, type: "image/jpeg" }
         if (selectedFile) {
             setFile(selectedFile);
             setPreview(URL.createObjectURL(selectedFile));

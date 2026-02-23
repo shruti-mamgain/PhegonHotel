@@ -1,13 +1,12 @@
 import React, { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
-import ApiService from '../../service/ApiService';
-
+import { useNavigate } from "react-router-dom"; /*Used t navigate throught different webpages within the application */
+import ApiService from '../../service/ApiService'; //service module that handles API calls to your backend 
 const AdminPage = () => {
     const [adminName, setAdminName] = useState('');
     const navigate = useNavigate();
 
-    useEffect(() => {
-        const fetchAdminName = async () => {
+    useEffect(() => {  //arrow function inside will execute after the component renders
+        const fetchAdminName = async () => { //async: Indicates this function will use promises and await keywords
             try {
                 const response = await ApiService.getUserProfile();
                 setAdminName(response.user.name);
@@ -16,8 +15,8 @@ const AdminPage = () => {
             }
         };
 
-        fetchAdminName();
-    }, []);
+        fetchAdminName(); //calls the function to fetch the admin name
+    }, []); //empty array: ensures the effect runs only once when the component mounts
 
     return (
         <div className="admin-page">

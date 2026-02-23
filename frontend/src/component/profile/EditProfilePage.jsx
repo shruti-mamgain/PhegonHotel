@@ -5,7 +5,8 @@ import ApiService from '../../service/ApiService';
 const EditProfilePage = () => {
     const [user, setUser] = useState(null);
     const [error, setError] = useState(null);
-    const navigate = useNavigate();
+    // You can remove 'useNavigate' if you aren't redirecting anywhere else
+    // const navigate = useNavigate(); 
 
     useEffect(() => {
         const fetchUserProfile = async () => {
@@ -20,17 +21,7 @@ const EditProfilePage = () => {
         fetchUserProfile();
     }, []);
 
-    const handleDeleteProfile = async () => {
-        if (!window.confirm('Are you sure you want to delete your account?')) {
-            return;
-        }
-        try {
-            await ApiService.deleteUser(user.id);
-            navigate('/signup');
-        } catch (error) {
-            setError(error.message);
-        }
-    };
+    // REMOVED: The handleDeleteProfile function is gone.
 
     return (
         <div className="edit-profile-page">
@@ -41,7 +32,7 @@ const EditProfilePage = () => {
                     <p><strong>Name:</strong> {user.name}</p>
                     <p><strong>Email:</strong> {user.email}</p>
                     <p><strong>Phone Number:</strong> {user.phoneNumber}</p>
-                    <button className="delete-profile-button" onClick={handleDeleteProfile}>Delete Profile</button>
+                    {/* REMOVED: The Delete Profile button is gone */}
                 </div>
             )}
         </div>

@@ -21,3 +21,10 @@ public class CorsConfig {
         };
     }
 }
+
+// CORS = Cross-Origin Resource Sharing
+// A security feature that controls which domains can access your backend API.
+// Frontend (localhost:3000) → Backend (localhost:8080)
+// ❌ BLOCKED by browser! , Browser blocks requests from different origins
+// (different domain/port) for security.
+// /** = Apply to ALL endpoints , Example: /api/rooms, /api/users, /api/bookings
